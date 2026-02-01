@@ -209,6 +209,207 @@ graph LR
 
 ---
 
+## 2.5 一般会計の財源構成（歳入と歳出の関係）
+
+### 2.5.1 一般会計の財源（歳入）構成
+
+一般会計114.4兆円は以下の財源で賄われています：
+
+```mermaid
+%%{init: {'theme':'base'}}%%
+pie title 一般会計歳入（114.4兆円）の財源構成
+    "租税（68.46兆円）" : 68.46
+    "印紙収入（0.98兆円）" : 0.98
+    "公債金（35.62兆円）" : 35.62
+    "その他収入（9.32兆円）" : 9.32
+```
+
+| 財源 | 金額 | 構成比 | 説明 |
+|------|------|--------|------|
+| **租税** | 68.46兆円 | 59.9% | 所得税、法人税、消費税等 |
+| **印紙収入** | 0.98兆円 | 0.9% | 印紙税 |
+| **公債金** | **35.62兆円** | **31.1%** | **新規国債発行による収入** |
+| **その他収入** | 9.32兆円 | 8.1% | 諸収入、納付金、国有財産処分等 |
+| **合計** | **114.38兆円** | **100%** | - |
+
+**重要**: 公債金35.62兆円は**新規国債発行**であり、一般会計歳出の「国債費25.25兆円」（既存国債の返済）とは異なります。
+
+---
+
+### 2.5.2 公債金（歳入）と国債費（歳出）の違い
+
+```mermaid
+flowchart LR
+    subgraph 歳入_財源
+        direction TB
+        R1[租税<br/>69.44兆円<br/>60.7%]
+        R2[公債金<br/>新規国債発行<br/>35.62兆円<br/>31.1%]
+        R3[その他収入<br/>9.32兆円<br/>8.2%]
+    end
+
+    subgraph 歳出_使途
+        direction TB
+        E1[RS対象事業<br/>72.56兆円<br/>63.4%]
+        E2[国債費<br/>既存国債返済<br/>25.25兆円<br/>22.1%]
+        E3[地方交付税<br/>16.40兆円<br/>14.3%]
+        E4[予備費等<br/>0.19兆円<br/>0.2%]
+    end
+
+    R1 --> 歳入合計[一般会計<br/>114.4兆円]
+    R2 --> 歳入合計
+    R3 --> 歳入合計
+
+    歳入合計 --> E1
+    歳入合計 --> E2
+    歳入合計 --> E3
+    歳入合計 --> E4
+
+    E1 --> 歳出合計[歳出合計<br/>114.4兆円]
+    E2 --> 歳出合計
+    E3 --> 歳出合計
+    E4 --> 歳出合計
+
+    style R1 fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
+    style R2 fill:#ffcdd2,stroke:#c62828,stroke-width:3px
+    style R3 fill:#fff9c4
+
+    style E1 fill:#81c784,stroke:#388e3c,stroke-width:2px
+    style E2 fill:#ef9a9a,stroke:#c62828,stroke-width:3px
+    style E3 fill:#ffcdd2
+    style E4 fill:#ffcdd2
+
+    style 歳入合計 fill:#bbdefb,stroke:#1976d2,stroke-width:3px
+    style 歳出合計 fill:#90caf9,stroke:#1976d2,stroke-width:3px
+```
+
+**重要な発見**:
+- 🔴 **公債金（歳入）35.62兆円** > 🔴 **国債費（歳出）25.25兆円**
+- 差額: **10.37兆円** = 新規国債発行額が既存国債返済額を上回る
+- これは**国債残高が増加**していることを意味する
+
+---
+
+### 2.5.3 財源別の歳出配分（サンキー風）
+
+```mermaid
+graph LR
+    subgraph revenue[歳入 114.4兆円]
+        direction TB
+        TAX[租税<br/>69.44兆円]
+        BOND[公債金<br/>35.62兆円]
+        OTHER[その他<br/>9.32兆円]
+    end
+
+    subgraph expenditure[歳出 114.4兆円]
+        direction TB
+        PROJ[RS対象事業<br/>72.56兆円]
+        DEBT[国債費<br/>25.25兆円]
+        LOCAL[地方交付税<br/>16.40兆円]
+        RESERVE[予備費等<br/>0.19兆円]
+    end
+
+    TAX ====> PROJ
+    TAX --> DEBT
+    TAX --> LOCAL
+
+    BOND ====> DEBT
+    BOND --> PROJ
+
+    OTHER --> PROJ
+    OTHER --> LOCAL
+    OTHER --> RESERVE
+
+    style TAX fill:#c8e6c9,stroke:#388e3c,stroke-width:3px
+    style BOND fill:#ffcdd2,stroke:#c62828,stroke-width:3px
+    style OTHER fill:#fff9c4
+
+    style PROJ fill:#81c784,stroke:#388e3c,stroke-width:3px
+    style DEBT fill:#ef9a9a,stroke:#c62828,stroke-width:3px
+    style LOCAL fill:#ffcdd2
+    style RESERVE fill:#ffcdd2
+```
+
+**概算配分**（単純化）:
+- **租税69.44兆円**の配分:
+  - RS対象事業: ~50兆円
+  - 国債費: ~10兆円
+  - 地方交付税: ~9兆円
+
+- **公債金35.62兆円**の配分:
+  - RS対象事業: ~20兆円
+  - 国債費: ~15兆円
+
+→ **RS対象事業の約28%（20/72.56兆円）が公債金で賄われている**
+
+---
+
+### 2.5.4 国債の流れ（借金のサイクル）
+
+```mermaid
+flowchart TB
+    START[政府]
+
+    START -->|新規国債発行<br/>35.62兆円| MARKET[金融市場<br/>国債購入者]
+
+    MARKET -->|国債購入代金| REVENUE[一般会計歳入<br/>公債金]
+
+    REVENUE --> USE1[事業予算<br/>約20兆円]
+    REVENUE --> USE2[国債費<br/>約15兆円]
+
+    USE2 -->|既存国債<br/>利払い・償還| DEBT_HOLDER[既存国債保有者]
+
+    USE1 --> SERVICES[政府サービス<br/>国民へ]
+
+    START -.->|累積| DEBT_STOCK[国債残高<br/>増加<br/>+10.37兆円/年]
+
+    style START fill:#e1f5fe
+    style MARKET fill:#fff9c4
+    style REVENUE fill:#ffcdd2,stroke:#c62828,stroke-width:3px
+    style USE1 fill:#c8e6c9
+    style USE2 fill:#ef9a9a,stroke:#c62828,stroke-width:3px
+    style DEBT_HOLDER fill:#fff9c4
+    style SERVICES fill:#c8e6c9
+    style DEBT_STOCK fill:#ff8a80,stroke:#b71c1c,stroke-width:3px
+```
+
+**借金のサイクル**:
+1. 政府が新規国債を35.62兆円発行（歳入）
+2. そのうち25.25兆円を既存国債の返済に使用（歳出）
+3. 差額10.37兆円が国債残高の純増
+4. 残りは事業予算等に配分
+
+---
+
+### 2.5.5 租税収入と公債金の推移（2023年度）
+
+| 項目 | 金額 | 構成比 | 備考 |
+|------|------|--------|------|
+| **租税及印紙収入** | **69.44兆円** | **60.7%** | 持続可能な財源 |
+| **公債金** | **35.62兆円** | **31.1%** | 将来世代の負担 |
+| **公債依存度** | - | **31.1%** | 歳入の3割が借金 |
+
+**比較**:
+- **租税69.44兆円** vs **公債金35.62兆円** = 約2:1の比率
+- 公債依存度31.1%は、歳入の約3割が借金で賄われていることを意味
+
+---
+
+### 2.5.6 租税収入の内訳（参考）
+
+2023年度租税収入（68.46兆円）の主な内訳（推定）:
+
+| 税目 | 金額（推定） | 構成比 |
+|------|-------------|--------|
+| 消費税 | 約23兆円 | 33.6% |
+| 所得税 | 約21兆円 | 30.7% |
+| 法人税 | 約14兆円 | 20.4% |
+| その他税 | 約10兆円 | 14.6% |
+| **合計** | **約68兆円** | **100%** |
+
+**注**: 上記は一般的な税収構成の推定値です。正確な内訳はMOFデータの項目別集計が必要です。
+
+---
+
 ## 3. RS対象範囲の可視化（円グラフ）
 
 ### 3.1 予算全体のRS対象率
